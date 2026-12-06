@@ -78,16 +78,21 @@ git log --oneline</code></pre>
     <strong>Editor: Format On Save</strong>.</p>
 
     <h3>Step 5: Commit from the Source Control panel</h3>
+    <p>I copied my website files into the repository folder, then committed them with the Source Control panel instead of the terminal.</p>
     <ol>
-      <li>Made a change to <code>about.html</code> and saved it.</li>
-      <li>Opened <strong>Source Control</strong> (branch icon on the left, or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>). The changed file appeared under <em>Changes</em> with an <strong>M</strong> (modified).</li>
-      <li>Clicked <strong>+</strong> next to the file to stage it (same as <code>git add</code>).</li>
-      <li>Typed the message <code>Update about page from VS Code</code> in the box and clicked <strong>Commit</strong>.</li>
+      <li>Opened <strong>Source Control</strong> (branch icon on the left, or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>). It showed <strong>20</strong> changed files under <em>Changes</em>: <strong>U</strong> means untracked (new) and <strong>M</strong> means modified.</li>
+      <li>Hovered over the <em>Changes</em> heading and clicked <strong>+</strong> (Stage All Changes). This is the same as <code>git add .</code></li>
+      <li>Wrote the message <code>Add portfolio website with all six pages</code> and clicked <strong>Commit</strong> (same as <code>git commit -m</code>).</li>
       <li>Clicked <strong>Sync Changes</strong> to push to GitHub (same as <code>git push</code>).</li>
+      <li>Checked in the terminal that the commit reached GitHub:</li>
     </ol>
+<pre><code>git log --oneline
+b3f7d1c (HEAD -&gt; main, origin/main, origin/HEAD) Add portfolio website with all six pages
+cb7f9f5 Add first index page</code></pre>
+    <p><code>origin/main</code> on the top commit means GitHub has the same version as my computer.</p>
     <figure>
       <img src="../images/assignments/vscode-source-control.png" alt="VS Code Source Control panel with a staged file and a commit message ready">
-      <figcaption>Figure 1: Committing from the Source Control panel instead of the terminal.</figcaption>
+      <figcaption>Figure 1: All 20 files staged and the commit message written. Because I clicked Commit with an empty message box, VS Code opened <code>COMMIT_EDITMSG</code> for the message (see Problems below).</figcaption>
     </figure>
 
     <h3>Step 6: My workspace</h3>
@@ -97,7 +102,11 @@ git log --oneline</code></pre>
     </figure>
 
     <h2>3. Problems and how I solved them</h2>
-    <p class="todo">[Keep the problems you actually met and add your own.]</p>
+    <div class="problem">
+      <p><strong>Problem: clicking Commit opened a strange file called <code>COMMIT_EDITMSG</code>.</strong></p>
+      <p><strong>Cause:</strong> I staged my files and clicked <strong>Commit</strong> before typing anything in the Message box. Git needs a message for every commit, so VS Code opened the <code>COMMIT_EDITMSG</code> file and waited for me to write one.</p>
+      <p><strong>Fix:</strong> I typed <code>Add portfolio website with all six pages</code> on line 1 (lines starting with <code>#</code> are ignored), then clicked the blue <strong>Commit</strong> button at the side of the editor. Next time I will type the message in the box first.</p>
+    </div>
     <div class="problem">
       <p><strong>Problem: the "Go Live" button did not appear.</strong></p>
       <p><strong>Fix:</strong> Live Server only shows it when a folder (not a single file) is open. I reopened the project with
