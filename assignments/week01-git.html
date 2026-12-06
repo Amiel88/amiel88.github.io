@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git and GitHub | Amiel</title>
+  <meta name="description" content="Week 01: how I installed Git, created an SSH key and pushed my first commit to GitHub.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">Amiel Niyogisubizo</a>
+      <nav aria-label="Main menu">
+        <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../assignments/week01-git.html" class="active" aria-current="page">Git &amp; GitHub</a></li>
+        <li><a href="../assignments/week01-editor.html">Code editor</a></li>
+        <li><a href="../assignments/week02-website.html">Building this website</a></li>
+        <li><a href="../public-speaking.html">Public speaking</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<h1>Week 01: Git and GitHub</h1>
+
+    <h2>1. The assignment</h2>
+    <p>Create a GitHub account, install and configure Git, connect to GitHub with an SSH key, create a public
+    repository named <code>amiel88.github.io</code>, then clone it, add a file, commit and push it.</p>
+
+    <div class="note">
+      <strong>Before you start.</strong> I worked on Windows.
+      On Windows every command below is typed in <strong>Git Bash</strong> (installed together with Git), so the commands are the
+      same on all three systems. Replace <code>amiel88</code> and the email with your own.
+    </div>
+
+    <h2>2. What I did</h2>
+
+    <h3>Step 1: Create a GitHub account</h3>
+    <ol>
+      <li>Went to <a href="https://github.com/signup">github.com/signup</a> and entered my email, a password and a username.</li>
+      <li>I chose the username <code>amiel88</code>. It becomes part of my website address
+      (<code>https://amiel88.github.io</code>), so I kept it short, lowercase and professional.</li>
+      <li>Verified my email address from the code GitHub sent me.</li>
+    </ol>
+
+    <h3>Step 2: Install Git</h3>
+    <ol>
+      <li>Downloaded Git from <a href="https://git-scm.com/downloads">git-scm.com/downloads</a> and ran the installer.
+      I kept the default options, except the default branch name, where I chose <strong>"Override the default branch name"</strong>
+      and typed <code>main</code> so it matches GitHub.</li>
+      <li>Opened Git Bash and checked that Git works:</li>
+    </ol>
+<pre><code>git --version</code></pre>
+    <p>This prints the installed version, for example <code>git version 2.47.1.windows.1</code>. If you see "command not found", Git is not installed or the terminal was opened before the install finished.</p>
+
+    <h3>Step 3: Tell Git who I am</h3>
+    <p>Every commit stores the author's name and email. <code>--global</code> saves them once for all repositories on this computer.</p>
+<pre><code>git config --global user.name "Amiel88"
+git config --global user.email "you@example.com"
+git config --global init.defaultBranch main</code></pre>
+    <p>The third line makes any new repository start on a branch called <code>main</code>. To check the settings:</p>
+<pre><code>git config --global --list</code></pre>
+    <figure>
+      <img src="../images/assignments/git-config.png" alt="Git Bash window showing the output of git config --global --list with user.name, user.email and init.defaultbranch">
+      <figcaption>Figure 1: My global Git settings after running <code>git config</code>.</figcaption>
+    </figure>
+
+    <h3>Step 4: Create an SSH key</h3>
+    <p>An SSH key lets my computer prove to GitHub who I am without typing a password on every push. It has two parts:
+    a <strong>private key</strong> that never leaves my computer, and a <strong>public key</strong> that I give to GitHub.</p>
+<pre><code>ssh-keygen -t ed25519 -C "you@example.com"</code></pre>
+    <ul>
+      <li><code>-t ed25519</code> chooses the modern, recommended key type.</li>
+      <li><code>-C</code> adds a comment (my email) so I can recognise the key later.</li>
+      <li>I pressed <kbd>Enter</kbd> to accept the default location (<code>~/.ssh/id_ed25519</code>) and then typed a passphrase twice.</li>
+    </ul>
+    <p>Then I started the SSH agent and added my key to it, so I only type the passphrase once per session:</p>
+<pre><code>eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519</code></pre>
+
+    <h3>Step 5: Add the public key to GitHub</h3>
+    <p>Printed the <strong>public</strong> key (the file ending in <code>.pub</code>) and copied the whole line:</p>
+<pre><code>cat ~/.ssh/id_ed25519.pub</code></pre>
+    <ol>
+      <li>On GitHub: profile picture &rarr; <strong>Settings</strong> &rarr; <strong>SSH and GPG keys</strong> &rarr; <strong>New SSH key</strong>.</li>
+      <li>Title: <code>My laptop</code>. Key type: <strong>Authentication Key</strong>. Pasted the key and clicked <strong>Add SSH key</strong>.</li>
+    </ol>
+    <figure>
+      <img src="../images/assignments/github-ssh-key.png" alt="GitHub Settings page, SSH and GPG keys section, showing one authentication key titled My laptop">
+      <figcaption>Figure 2: Adding my public key in GitHub Settings &rarr; SSH and GPG keys &rarr; New SSH key.</figcaption>
+    </figure>
+
+    <h3>Step 6: Test the connection</h3>
+<pre><code>ssh -T git@github.com</code></pre>
+    <p>The first time, SSH asks <em>"Are you sure you want to continue connecting (yes/no/[fingerprint])?"</em>. I typed <code>yes</code>.
+    The expected answer is:</p>
+<pre><code>Hi amiel88! You've successfully authenticated, but GitHub does not provide shell access.</code></pre>
+    <figure>
+      <img src="../images/assignments/ssh-test.png" alt="Terminal showing the successful ssh -T git@github.com message">
+      <figcaption>Figure 3: Successful SSH test. The "does not provide shell access" part is normal.</figcaption>
+    </figure>
+
+    <h3>Step 7: Create the repository</h3>
+    <ol>
+      <li>On GitHub clicked <strong>+</strong> &rarr; <strong>New repository</strong>.</li>
+      <li>Repository name: <code>amiel88.github.io</code> (it must match my username exactly).</li>
+      <li>Visibility: <strong>Public</strong>. I did not tick "Add a README", to start with an empty repository.</li>
+      <li>Clicked <strong>Create repository</strong>.</li>
+    </ol>
+    <figure>
+      <img src="../images/assignments/github-new-repo.png" alt="GitHub Create a new repository form with the name amiel88.github.io and Public selected">
+      <figcaption>Figure 4: Creating the public repository <code>amiel88.github.io</code>.</figcaption>
+    </figure>
+
+    <h3>Step 8: Clone, add a file, commit and push</h3>
+    <p>Cloning copies the repository from GitHub to my computer. I used the <strong>SSH</strong> address (Code button &rarr; SSH tab):</p>
+<pre><code>cd ~/Documents
+git clone git@github.com:amiel88/amiel88.github.io.git
+cd amiel88.github.io</code></pre>
+    <figure>
+      <img src="../images/assignments/git-clone.png" alt="Git Bash: git clone of amiel88.github.io with the empty repository warning, then cd into the folder showing (main) in the prompt">
+      <figcaption>Cloning my empty repository. The warning is normal for a new repository, and <code>(main)</code> in the prompt shows I am inside a Git folder.</figcaption>
+    </figure>
+    <p>Created a first page and checked what Git sees:</p>
+<pre><code>echo "&lt;h1&gt;Hello, I am Amiel&lt;/h1&gt;" &gt; index.html
+git status</code></pre>
+    <p><code>git status</code> lists <code>index.html</code> in red as an <em>untracked</em> file. Then the three commands I use every day:</p>
+<pre><code>git add index.html
+git commit -m "Add first index page"
+git push origin main</code></pre>
+    <p>My real output from the commit and push:</p>
+<pre><code>$ git commit -m "Add first index page"
+[main (root-commit) cb7f9f5] Add first index page
+ 1 file changed, 1 insertion(+)
+ create mode 100644 index.html
+
+$ git push origin main
+...
+To github.com:Amiel88/amiel88.github.io.git
+ * [new branch]      main -&gt; main</code></pre>
+    <div class="note"><strong>About the warning</strong> <code>LF will be replaced by CRLF</code>: Windows and Linux end lines of text differently. Git on Windows converts them automatically, so this warning is harmless and needs no action.</div>
+    <table>
+      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>git clone &lt;url&gt;</code></td><td>Downloads a repository and its full history into a new folder.</td></tr>
+        <tr><td><code>git status</code></td><td>Shows which files are new, changed or staged.</td></tr>
+        <tr><td><code>git add &lt;file&gt;</code></td><td>Stages a file: puts it in the list for the next commit. <code>git add .</code> stages everything.</td></tr>
+        <tr><td><code>git commit -m "message"</code></td><td>Saves a snapshot of the staged files with a message explaining the change.</td></tr>
+        <tr><td><code>git push origin main</code></td><td>Uploads my local commits to the <code>main</code> branch on GitHub (<code>origin</code>).</td></tr>
+        <tr><td><code>git pull</code></td><td>Downloads and merges changes from GitHub (useful when I edit on another computer).</td></tr>
+        <tr><td><code>git log --oneline</code></td><td>Shows the commit history, one line per commit.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Step 9: Check the history</h3>
+<pre><code>git log --oneline</code></pre>
+    <figure>
+      <img src="../images/assignments/git-log.png" alt="Terminal output of git log --oneline listing several commits with short hashes and messages">
+      <figcaption>Figure 5: My commit history. Each line is one commit: a short ID followed by the message.</figcaption>
+    </figure>
+
+    <h2>3. Problems and how I solved them</h2>
+    
+    <div class="problem">
+      <p><strong>Problem: my SSH key was saved with the wrong name, and <code>ssh-add</code> said "No such file or directory".</strong></p>
+      <p><strong>What happened:</strong> <code>ssh-keygen</code> first asks <em>"Enter file in which to save the key"</em> and only then asks for a passphrase.
+      On my first try I typed my passphrase at the file question, so I cancelled with <kbd>Ctrl</kbd> + <kbd>C</kbd>. On the second try I typed something at
+      the file question again, so the key was saved as <code>nothing</code> and <code>nothing.pub</code> in my home folder instead of <code>~/.ssh/id_ed25519</code>.
+      Then <code>ssh-add ~/.ssh/id_ed25519</code> failed with <code>No such file or directory</code>.</p>
+      <p><strong>How I found it:</strong> I listed my home folder and my <code>.ssh</code> folder:</p>
+<pre><code>ls -a ~ ~/.ssh</code></pre>
+      <p><strong>Fix:</strong> the key itself was fine, so I moved and renamed it to the default name, then added it again:</p>
+<pre><code>mv ~/nothing ~/.ssh/id_ed25519
+mv ~/nothing.pub ~/.ssh/id_ed25519.pub
+ssh-add ~/.ssh/id_ed25519</code></pre>
+      <figure>
+        <img src="../images/assignments/ssh-add-fixed.png" alt="Git Bash showing the two mv commands, ssh-add reporting Identity added, and ls ~/.ssh listing id_ed25519 and id_ed25519.pub">
+        <figcaption>Moving the key to <code>~/.ssh</code> fixed the problem.</figcaption>
+      </figure>
+      <p>This time it answered <code>Identity added: /c/Users/USER/.ssh/id_ed25519 (amielniyogisubizo123@gmail.com)</code>.</p>
+      <p><strong>Lesson:</strong> read each prompt before typing. At the file question just press <kbd>Enter</kbd>. Passphrases never appear on screen; if what you type is visible, you are answering a different question.</p>
+    </div>
+
+    <div class="problem">
+      <p><strong>Problem: <code>git@github.com: Permission denied (publickey).</code> on my first SSH test.</strong></p>
+      <figure>
+        <img src="../images/assignments/ssh-denied.png" alt="Git Bash: ssh -T git@github.com accepts GitHub's fingerprint, then fails with Permission denied (publickey)">
+        <figcaption>The connection reached GitHub (I accepted its fingerprint), but GitHub refused my key.</figcaption>
+      </figure>
+      <p><strong>Cause:</strong> I had filled in the <strong>New SSH key</strong> form on GitHub but had not clicked the <strong>Add SSH key</strong> button, so GitHub did not know my key yet.</p>
+      <p><strong>Fix:</strong> I went back to the browser, clicked <strong>Add SSH key</strong>, checked that "My Laptop" now appeared at <a href="https://github.com/settings/keys">github.com/settings/keys</a>, then ran the test again in Git Bash.
+      After that, <code>ssh -T git@github.com</code> answered <code>Hi Amiel88! You've successfully authenticated</code> (Figure 3).</p>
+      <p><strong>Tip:</strong> <code>ssh-add -l</code> shows whether your key is loaded, and <code>ssh -vT git@github.com</code> shows step by step which keys were offered.</p>
+    </div>
+
+
+
+    <h2>4. What I learned</h2>
+    <p>Git is like a save button with memory: every commit is a snapshot I can go back to, and the message tells me why I made it.
+    GitHub is where those snapshots live online, so my work is backed up and public. Setting up SSH took the most time, but now I
+    push without typing a password. The habit I am building is small, frequent commits with clear messages, because
+    <code>git log --oneline</code> becomes a diary of my work.
+    <span class="todo">[Add one or two sentences in your own words.]</span></p>
+
+    <h2>5. Files and references</h2>
+    <ul>
+      <li>Repository: <a href="https://github.com/amiel88/amiel88.github.io">github.com/amiel88/amiel88.github.io</a></li>
+      <li>Git downloads: <a href="https://git-scm.com/downloads">git-scm.com/downloads</a></li>
+      <li>GitHub Docs, <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent">Generating a new SSH key and adding it to the ssh-agent</a></li>
+      <li>GitHub Docs, <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection">Testing your SSH connection</a></li>
+      <li>Pro Git book (free), <a href="https://git-scm.com/book/en/v2">git-scm.com/book</a>, chapters 1 and 2</li>
+      <li>Thanks to <span class="todo">[team leader / classmate who helped]</span>.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Amiel Niyogisubizo &middot; Hand-written HTML and CSS &middot; Hosted on GitHub Pages</p>
+  </footer>
+</body>
+</html>

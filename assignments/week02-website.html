@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building this website | Amiel</title>
+  <meta name="description" content="How this portfolio was planned, written in HTML and CSS, and published with GitHub Pages.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">Amiel Niyogisubizo</a>
+      <nav aria-label="Main menu">
+        <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../assignments/week01-git.html">Git &amp; GitHub</a></li>
+        <li><a href="../assignments/week01-editor.html">Code editor</a></li>
+        <li><a href="../assignments/week02-website.html" class="active" aria-current="page">Building this website</a></li>
+        <li><a href="../public-speaking.html">Public speaking</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<h1>Building this website</h1>
+
+    <h2>1. The assignment</h2>
+    <p>Build a personal documentation website with six pages linked from one menu, publish it with GitHub Pages at
+    <code>https://amiel88.github.io</code>, and keep every image under 300 kB.</p>
+
+    <h2>2. What I did</h2>
+
+    <h3>Step 1: Choose how to build it</h3>
+    <p>I wrote the site <strong>by hand in HTML and CSS</strong>, with no template or framework. Why:</p>
+    <ul>
+      <li><strong>I understand every line.</strong> If something breaks, I know where to look.</li>
+      <li><strong>Nothing to install or build.</strong> GitHub Pages serves the files exactly as they are.</li>
+      <li><strong>It is the foundation.</strong> Every website tool (MkDocs, Hugo, React) produces HTML and CSS in the end, so learning them first helps with everything later.</li>
+    </ul>
+
+    <h3>Step 2: Plan the structure</h3>
+    <p>I followed the suggested folder structure, with lowercase file names, hyphens and no spaces:</p>
+<pre><code>amiel88.github.io/
+├── index.html              Home: name, photo, intro, links
+├── about.html              Background, studies, skills, goals
+├── public-speaking.html    Toastmasters log, newest first
+├── style.css               One stylesheet for every page
+├── assignments/
+│   ├── week01-git.html     Task 1
+│   ├── week01-editor.html  Task 2
+│   └── week02-website.html Task 3 (this page)
+└── images/
+    ├── profile.jpg
+    ├── assignments/        Screenshots for assignment pages
+    └── public-speaking/    Photos from Toastmasters sessions</code></pre>
+
+    <h3>Step 3: Write the first page</h3>
+    <p>Every page uses the same skeleton. In VS Code, typing <code>!</code> and pressing <kbd>Tab</kbd> in an empty <code>.html</code> file
+    generates the start of it. I then added the header with the menu, a <code>&lt;main&gt;</code> for the content and a footer:</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Home | Amiel&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="site-header"&gt;
+    &lt;nav&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="about.html"&gt;About&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="assignments/week01-git.html"&gt;Git &amp;amp; GitHub&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="assignments/week01-editor.html"&gt;Code editor&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="assignments/week02-website.html"&gt;Building this website&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="public-speaking.html"&gt;Public speaking&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Hi, I'm Amiel&lt;/h1&gt;
+    &lt;img src="images/profile.jpg" alt="Portrait photo of Amiel"&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    <ul>
+      <li><code>&lt;meta name="viewport"&gt;</code> makes the page fit on phones.</li>
+      <li><code>&lt;nav&gt;</code> holds the menu. I copied the same menu into every page so they all link to each other.</li>
+      <li>Pages inside <code>assignments/</code> are one folder deeper, so their links start with <code>../</code>, for example
+      <code>href="../style.css"</code> and <code>href="../index.html"</code>.</li>
+      <li>Every <code>&lt;img&gt;</code> has <code>alt</code> text describing the picture, for screen readers and in case the image fails to load.</li>
+    </ul>
+
+    <h3>Step 4: Style it with CSS</h3>
+    <p>All styling is in one file, <code>style.css</code>, so changing a colour once changes it everywhere. Main ideas:</p>
+<pre><code>:root {
+  --accent: #0b6e4f;   /* one place to change the main colour */
+  --max: 860px;        /* readable line length */
+}
+
+main {
+  max-width: var(--max);
+  margin: 2rem auto;   /* centres the content */
+}
+
+nav ul { display: flex; flex-wrap: wrap; }   /* menu in a row, wraps on phones */
+
+pre { background: #1e2430; color: #e8ecf2; overflow-x: auto; }   /* code blocks */
+
+@media (max-width: 640px) {   /* smaller padding on phones */
+  main { margin: 1rem 0.6rem; }
+}</code></pre>
+    <p>I previewed every change with Live Server and tested the phone layout with the browser's developer tools
+    (<kbd>F12</kbd> &rarr; device toolbar, <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd>).</p>
+
+    <h3>Step 5: Resize images before committing</h3>
+    <p>Phone photos are often 3 to 5 MB. The rule is under 300 kB per image, so I resized every image first:</p>
+    <ul>
+      <li><strong>Online:</strong> <a href="https://squoosh.app/">squoosh.app</a>: drop the image, set width to 1000 px or less, choose MozJPEG quality about 75, download.</li>
+      <li><strong>Command line</strong> (with ImageMagick installed):</li>
+    </ul>
+<pre><code>magick photo.jpg -resize 1000x1000\> -quality 80 images/profile.jpg</code></pre>
+    <p>Then I checked the sizes before committing:</p>
+<pre><code>ls -lh images/ images/assignments/ images/public-speaking/</code></pre>
+    <p>The profile photo is a square crop of about 400 &times; 400 px. Screenshots are saved as PNG, or JPG if PNG is too big.</p>
+
+    <h3>Step 6: Commit and push</h3>
+<pre><code>git add .
+git commit -m "Add all six pages, menu and stylesheet"
+git push</code></pre>
+
+    <h3>Step 7: Publish with GitHub Pages</h3>
+    <ol>
+      <li>On GitHub opened my repository &rarr; <strong>Settings</strong> &rarr; <strong>Pages</strong> (left menu).</li>
+      <li>Under <strong>Build and deployment</strong>, Source: <strong>Deploy from a branch</strong>.</li>
+      <li>Branch: <strong>main</strong>, folder: <strong>/ (root)</strong>, then <strong>Save</strong>.</li>
+      <li>Waited one to two minutes. The <strong>Actions</strong> tab shows a "pages build and deployment" run; when it is green, the site is live.</li>
+      <li>Opened <a href="https://amiel88.github.io">https://amiel88.github.io</a> and clicked every menu link to check it works, on my laptop and on my phone.</li>
+    </ol>
+    <figure>
+      <img src="../images/assignments/github-pages-settings.png" alt="GitHub repository Settings, Pages section, with source Deploy from a branch, branch main and folder root">
+      <figcaption>Figure 1: GitHub Pages settings: deploy from the <code>main</code> branch, root folder.</figcaption>
+    </figure>
+    <p>From now on, every <code>git push</code> updates the live site automatically.</p>
+
+    <h2>3. Problems and how I solved them</h2>
+    <p class="todo">[Keep the problems you actually met and add your own.]</p>
+    <div class="problem">
+      <p><strong>Problem: the assignment pages had no styling.</strong></p>
+      <p><strong>Cause:</strong> they are inside <code>assignments/</code>, so <code>href="style.css"</code> looked for <code>assignments/style.css</code>, which does not exist.</p>
+      <p><strong>Fix:</strong> changed it to <code>href="../style.css"</code>, and did the same for menu links and images (<code>../images/...</code>).</p>
+    </div>
+    <div class="problem">
+      <p><strong>Problem: an image worked on my laptop but was broken on the live site.</strong></p>
+      <p><strong>Cause:</strong> the file was called <code>Profile.JPG</code> but the HTML said <code>profile.jpg</code>. Windows ignores upper and lower case; GitHub Pages does not.</p>
+      <p><strong>Fix:</strong> renamed the file in Git so the change is recorded:</p>
+<pre><code>git mv images/Profile.JPG images/profile.jpg
+git commit -m "Rename profile photo to lowercase"
+git push</code></pre>
+    </div>
+    <div class="problem">
+      <p><strong>Problem: 404 "There isn't a GitHub Pages site here".</strong></p>
+      <p><strong>Fix:</strong> the deploy was still running. After two minutes and a hard refresh (<kbd>Ctrl</kbd> + <kbd>F5</kbd>) the site appeared.
+      If it still fails, check the repository is named exactly <code>amiel88.github.io</code> and the home file is <code>index.html</code> in the root.</p>
+    </div>
+
+    <h2>4. What I learned</h2>
+    <p>A website is just a folder of text files. HTML gives the content its structure, CSS decides how it looks, and GitHub Pages
+    turns a repository into a public address. Relative paths (<code>../</code>) and exact file names matter more than I expected.
+    <span class="todo">[Add a sentence in your own words.]</span></p>
+
+    <h3>What I would improve next</h3>
+    <ul>
+      <li>Add a menu button that collapses the links on small phones.</li>
+      <li>Add a dark mode with <code>prefers-color-scheme</code>.</li>
+      <li>Avoid copying the menu into every page, for example by moving to a static site generator such as MkDocs later.</li>
+      <li>Add a "Last updated" date to each assignment page.</li>
+    </ul>
+
+    <h2>Feedback from my team and what I changed</h2>
+    <p class="todo">[Fill in after the group review. Example below; replace with what really happened.]</p>
+    <p>For the group review I followed <span class="todo">[Teammate 1]</span>'s Git page and <span class="todo">[Teammate 2]</span>'s editor page
+    step by step and left each of them three notes. In return, <span class="todo">[Teammate A]</span> and <span class="todo">[Teammate B]</span>
+    reviewed my site.</p>
+    <table>
+      <thead><tr><th>Reviewer</th><th>Clear</th><th>Missing or confusing</th><th>Suggestion</th><th>What I changed</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="todo">[Teammate A]</span></td>
+          <td><span class="todo">[e.g. The command table on the Git page]</span></td>
+          <td><span class="todo">[e.g. Did not say how to open Git Bash]</span></td>
+          <td><span class="todo">[e.g. Add a screenshot of the SSH test]</span></td>
+          <td><span class="todo">[e.g. Added the step and Figure 3]</span></td>
+        </tr>
+        <tr>
+          <td><span class="todo">[Teammate B]</span></td>
+          <td><span class="todo">[...]</span></td>
+          <td><span class="todo">[...]</span></td>
+          <td><span class="todo">[...]</span></td>
+          <td><span class="todo">[...]</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5. Files and references</h2>
+    <ul>
+      <li>Source code: <a href="https://github.com/amiel88/amiel88.github.io">github.com/amiel88/amiel88.github.io</a></li>
+      <li>MDN Web Docs, <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website">Your first website</a></li>
+      <li>MDN Web Docs, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS">CSS reference</a></li>
+      <li>GitHub Docs, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">Configuring a publishing source for your GitHub Pages site</a></li>
+      <li><a href="https://squoosh.app/">Squoosh</a> image compressor</li>
+      <li>Layout and stylesheet drafted with help from Claude (AI assistant), then reviewed and edited by me.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Amiel Niyogisubizo &middot; Hand-written HTML and CSS &middot; Hosted on GitHub Pages</p>
+  </footer>
+</body>
+</html>

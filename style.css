@@ -1,0 +1,213 @@
+/* ==========================================================
+   Portfolio stylesheet
+   One file shared by every page. Hand-written, no framework.
+   ========================================================== */
+
+:root {
+  --ink: #1d2330;
+  --muted: #5b6475;
+  --paper: #ffffff;
+  --bg: #f5f6f8;
+  --accent: #0b6e4f;      /* deep green */
+  --accent-soft: #e3f2ec;
+  --line: #dde1e7;
+  --code-bg: #1e2430;
+  --code-ink: #e8ecf2;
+  --todo: #fff4c2;
+  --radius: 10px;
+  --max: 860px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+/* ---------- Header and menu ---------- */
+.site-header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.site-header .inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0.8rem 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.brand {
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+
+nav a {
+  display: block;
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+nav a:hover { background: var(--accent-soft); }
+nav a.active { background: var(--accent); color: #fff; }
+
+/* ---------- Main content ---------- */
+main {
+  max-width: var(--max);
+  margin: 2rem auto;
+  padding: 2rem 2.2rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+h1 { font-size: 2rem; line-height: 1.2; margin-top: 0; }
+h2 {
+  font-size: 1.4rem;
+  margin-top: 2.4rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--accent-soft);
+}
+h3 { font-size: 1.12rem; margin-top: 1.8rem; }
+
+a { color: var(--accent); }
+
+.lead { font-size: 1.15rem; color: var(--muted); }
+
+/* ---------- Code ---------- */
+code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.9em;
+  background: #eef0f4;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+pre {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  padding: 1rem 1.2rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+pre code { background: none; padding: 0; color: inherit; font-size: 0.88rem; }
+
+/* ---------- Figures ---------- */
+figure { margin: 1.5rem 0; }
+figure img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: block;
+}
+figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.4rem; }
+
+/* ---------- Tables ---------- */
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--accent-soft); }
+
+/* ---------- Callouts ---------- */
+.note, .problem {
+  padding: 0.9rem 1.1rem;
+  border-radius: 8px;
+  margin: 1.2rem 0;
+}
+.note { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+.problem { background: #fdecec; border-left: 4px solid #c0392b; }
+.problem strong { color: #a02a1e; }
+
+/* Text you still have to replace with your own details.
+   Search the project for "todo" to find every one. */
+.todo {
+  background: var(--todo);
+  padding: 0 0.25em;
+  border-radius: 3px;
+}
+
+/* ---------- Home page ---------- */
+.hero { display: flex; gap: 1.8rem; align-items: center; flex-wrap: wrap; }
+.hero img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--accent-soft);
+}
+.hero div { flex: 1; min-width: 240px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.card {
+  display: block;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.card:hover { border-color: var(--accent); background: var(--accent-soft); }
+.card strong { display: block; color: var(--accent); }
+
+/* ---------- Public speaking entries ---------- */
+.entry {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem 1.3rem;
+  margin: 1.5rem 0;
+}
+.entry h3 { margin-top: 0.2rem; }
+.entry dl { display: grid; grid-template-columns: 11rem 1fr; gap: 0.3rem 1rem; margin: 0; }
+.entry dt { font-weight: 600; color: var(--muted); }
+.entry dd { margin: 0; }
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+  padding: 1rem 1rem 2.5rem;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  main { margin: 1rem 0.6rem; padding: 1.3rem 1.1rem; }
+  h1 { font-size: 1.6rem; }
+  .entry dl { grid-template-columns: 1fr; }
+  .entry dt { margin-top: 0.5rem; }
+}

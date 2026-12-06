@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code editor | Amiel</title>
+  <meta name="description" content="Week 01: installing and setting up Visual Studio Code with Live Server and Git.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">Amiel Niyogisubizo</a>
+      <nav aria-label="Main menu">
+        <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../assignments/week01-git.html">Git &amp; GitHub</a></li>
+        <li><a href="../assignments/week01-editor.html" class="active" aria-current="page">Code editor</a></li>
+        <li><a href="../assignments/week02-website.html">Building this website</a></li>
+        <li><a href="../public-speaking.html">Public speaking</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<h1>Week 01: Setting up my code editor</h1>
+
+    <h2>1. The assignment</h2>
+    <p>Install a code editor, open my repository in it, run Git from its built-in terminal, add a live preview extension,
+    and make at least one commit from the editor's Source Control panel.</p>
+
+    <h2>2. What I did</h2>
+
+    <h3>Step 1: Install Visual Studio Code</h3>
+    <p>I chose <strong>Visual Studio Code (VS Code)</strong>, the recommended editor. It is free, works on Windows, macOS and Linux,
+    has Git built in, and has a large library of extensions.</p>
+    <ol>
+      <li>Downloaded the installer from <a href="https://code.visualstudio.com/">code.visualstudio.com</a>.</li>
+      <li>During installation on Windows I ticked <strong>"Add 'Open with Code' action to Windows Explorer"</strong> and
+      <strong>"Add to PATH"</strong>, so I can open any folder in VS Code with a right-click or by typing <code>code .</code></li>
+      <li>Opened VS Code and chose a theme on the Welcome page.</li>
+    </ol>
+
+    <h3>Step 2: Open my repository folder</h3>
+    <p><strong>File &rarr; Open Folder...</strong> and selected <code>Documents/amiel88.github.io</code>. When VS Code asked
+    "Do you trust the authors of the files in this folder?", I clicked <strong>Yes, I trust the authors</strong> (it is my own folder).
+    From Git Bash the same thing is:</p>
+<pre><code>cd ~/Documents/amiel88.github.io
+code .</code></pre>
+
+    <h3>Step 3: Use the built-in terminal</h3>
+    <ol>
+      <li>Opened the terminal with <strong>Terminal &rarr; New Terminal</strong> (shortcut <kbd>Ctrl</kbd> + <kbd>`</kbd>).</li>
+      <li>On Windows the default is PowerShell. To get the same commands as on my Git page I switched it to Git Bash:
+      <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> &rarr; <code>Terminal: Select Default Profile</code> &rarr; <strong>Git Bash</strong>, then opened a new terminal.</li>
+      <li>Ran my Git commands from there:</li>
+    </ol>
+<pre><code>git status
+git pull
+git log --oneline</code></pre>
+
+    <h3>Step 4: Install extensions</h3>
+    <p>Extensions are installed from the Extensions view (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd>): search for the name and click <strong>Install</strong>.</p>
+    <table>
+      <thead><tr><th>Extension</th><th>Author</th><th>Why I added it</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Live Server</strong></td><td>Ritwick Dey</td><td>Opens my site in the browser and reloads it every time I save, so I see changes immediately.</td></tr>
+        <tr><td><strong>Prettier - Code formatter</strong></td><td>Prettier</td><td>Tidies indentation in HTML and CSS on save, which keeps my files readable.</td></tr>
+        <tr><td><strong>Code Spell Checker</strong></td><td>Street Side Software</td><td>Underlines spelling mistakes in my documentation text.</td></tr>
+      </tbody>
+    </table>
+    <p>To use Live Server I opened <code>index.html</code> and clicked <strong>Go Live</strong> in the blue status bar at the bottom right
+    (or right-click &rarr; <strong>Open with Live Server</strong>). The site opened at <code>http://127.0.0.1:5500/index.html</code> and
+    refreshes by itself each time I press <kbd>Ctrl</kbd> + <kbd>S</kbd>.</p>
+    <p>To make Prettier run automatically I opened Settings (<kbd>Ctrl</kbd> + <kbd>,</kbd>), searched <code>format on save</code> and ticked
+    <strong>Editor: Format On Save</strong>.</p>
+
+    <h3>Step 5: Commit from the Source Control panel</h3>
+    <ol>
+      <li>Made a change to <code>about.html</code> and saved it.</li>
+      <li>Opened <strong>Source Control</strong> (branch icon on the left, or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>). The changed file appeared under <em>Changes</em> with an <strong>M</strong> (modified).</li>
+      <li>Clicked <strong>+</strong> next to the file to stage it (same as <code>git add</code>).</li>
+      <li>Typed the message <code>Update about page from VS Code</code> in the box and clicked <strong>Commit</strong>.</li>
+      <li>Clicked <strong>Sync Changes</strong> to push to GitHub (same as <code>git push</code>).</li>
+    </ol>
+    <figure>
+      <img src="../images/assignments/vscode-source-control.png" alt="VS Code Source Control panel with a staged file and a commit message ready">
+      <figcaption>Figure 1: Committing from the Source Control panel instead of the terminal.</figcaption>
+    </figure>
+
+    <h3>Step 6: My workspace</h3>
+    <figure>
+      <img src="../images/assignments/vscode-workspace.png" alt="VS Code with the file explorer on the left, index.html open in the editor, the Git Bash terminal at the bottom, and the site in a browser via Live Server">
+      <figcaption>Figure 2: My workspace: files on the left, code in the middle, terminal below, and the live preview in the browser.</figcaption>
+    </figure>
+
+    <h2>3. Problems and how I solved them</h2>
+    <p class="todo">[Keep the problems you actually met and add your own.]</p>
+    <div class="problem">
+      <p><strong>Problem: the "Go Live" button did not appear.</strong></p>
+      <p><strong>Fix:</strong> Live Server only shows it when a folder (not a single file) is open. I reopened the project with
+      <strong>File &rarr; Open Folder</strong> and the button appeared.</p>
+    </div>
+    <div class="problem">
+      <p><strong>Problem: <code>code: command not found</code> in Git Bash.</strong></p>
+      <p><strong>Fix:</strong> VS Code was not on the PATH. I opened VS Code, pressed <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>, ran
+      <code>Shell Command: Install 'code' command in PATH</code> (macOS), or reinstalled with "Add to PATH" ticked (Windows), then restarted the terminal.</p>
+    </div>
+
+    <h2>4. What I learned</h2>
+    <p>A good editor saves a lot of small steps: I write code, see the page update, and commit, all in one window. I also learned that
+    the Source Control buttons are just a visual version of <code>git add</code>, <code>git commit</code> and <code>git push</code>, so knowing
+    the commands helps me understand what the buttons do. <span class="todo">[Add a sentence in your own words.]</span></p>
+
+    <h2>5. Files and references</h2>
+    <ul>
+      <li>VS Code download: <a href="https://code.visualstudio.com/">code.visualstudio.com</a></li>
+      <li>VS Code Docs, <a href="https://code.visualstudio.com/docs/sourcecontrol/overview">Using Git source control in VS Code</a></li>
+      <li>VS Code Docs, <a href="https://code.visualstudio.com/docs/terminal/basics">Terminal basics</a></li>
+      <li><a href="https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer">Live Server extension</a> by Ritwick Dey</li>
+      <li><a href="https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode">Prettier extension</a></li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Amiel Niyogisubizo &middot; Hand-written HTML and CSS &middot; Hosted on GitHub Pages</p>
+  </footer>
+</body>
+</html>
