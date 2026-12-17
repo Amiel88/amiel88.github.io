@@ -230,3 +230,8 @@ main .contact-links { justify-content: flex-start; }
 .ic-phone img { background: #0b6e4f; }
 .ic-whatsapp img { background: #25d366; }
 .ic-instagram img { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+
+/* icons-only: small round logos without text */
+.contact-links { gap: .5rem; }
+.contact-links a { font-size: 0; padding: 0; gap: 0; border: 0; background: none; }
+.contact-links img { width: 26px; height: 26px; padding: 5px; }
